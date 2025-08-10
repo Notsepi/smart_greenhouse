@@ -1,16 +1,25 @@
 #include <Arduino.h>
-#include "system.h"
+#include "Sensors.h"
+#include "RelayController.h"
+#include "NetworkManager.h"
 
-int time_period = 30;
+Sensors sensors;
+RelayController relays;
+NetworkManager network;
+
 
 void setup() {
-  // put your setup code here, to run once:
-  setupSystem();
+    Serial.begin(115200);
+    sensors.begin();
+    relays.begin();
+    network.connectWiFi();
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-  sendSensorData();
-  handleCommands();
-  delay(time_period*1000);
+    float temp = sensors.readTemperature();
+    float hum  = sensors.readHumidity();
+    int soil   = sensors.readSoilMoisture();
+    network.getCommand();
+    network.sendData(temp, hum, soil, relays.getRelayState(1), relays.getRelayState(2) );
+    delay(30000);
 }
