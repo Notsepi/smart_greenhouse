@@ -1,19 +1,11 @@
-#include "Sensors.h"
+#include "sensors.h"
+#include <DHT.h>
+#include "Config.h"
 
-Sensors::Sensors() : dht (DHT_PIN, DHT_TYPE){}
+static DHT dht(PIN_DHT, DHT22);
 
-void Sensors::begin(){
-    dht.begin();
-}
+void sensorBegin() { dht.begin(); }
 
-float Sensors::readTemperature(){
-    return dht.readTemperature();
-}
-
-float Sensors::readHumidity(){
-    return dht.readHumidity();
-}
-
-int Sensors::readSoilMoisture(){
-    return analogRead(SOIL_PIN);
-}
+float sensorReadTemp() { return dht.readTemperature(); }
+float sensorReadHum()  { return dht.readHumidity(); }
+int   sensorReadSoil() { return analogRead(PIN_SOIL); }
